@@ -67,8 +67,7 @@ const registerUser = async (req, res) => {
       });
   } catch (e) {
       return res.status(404).json({
-          error: "Could not register you at the moment. Please try later",
-          e: e
+          error: "Could not register you at the moment. Please try later"          
       });
   }
 };
