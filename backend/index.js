@@ -9,12 +9,7 @@ const apiRoutes = require("./Routes/apiRoutes");
 // variables
 const app = express();
 const PORT = 4000;
-app.get("/health", (req, res) => {
-    return res.status(200).json({
-        status: "OK",
-        message: "Backend is running"
-    });
-});
+
 const whitelist = [
     "https://web.postman.co/",
     "https://web.postman.co",
@@ -41,6 +36,14 @@ const corsoptions = {
 app.use(cors(corsoptions));
 app.use(express.json());
 app.use(cookieParser());
-app.use(apiRoutes);
 
+app.get("/health", (req, res) => {
+    return res.status(200).json({
+        status: "OK",
+        message: "Backend is running"
+    });
+});
+
+
+app.use(apiRoutes);
 app.listen(PORT)
