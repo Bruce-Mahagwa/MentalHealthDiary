@@ -9,6 +9,15 @@ const apiRoutes = require("./Routes/apiRoutes");
 // variables
 const app = express();
 const PORT = 4000;
+/////////////////////////
+console.log("EXPRESS APPLICATION INITIALIZED");
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "OK",
+        message: "Backend is running"
+    });
+});
+////////////////////////
 const whitelist = [
     "https://web.postman.co/",
     "https://web.postman.co",
